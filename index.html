@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Professional Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --text: #e2e8f0;
+      --accent: #38bdf8;
+      --card: #1e293b;
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --card: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    header p {
+      color: var(--accent);
+      font-size: 1.2em;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+    }
+
+    h2 {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 5px;
+    }
+
+    .skills .bar {
+      background: #334155;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+
+    .skills .progress {
+      height: 10px;
+      background: var(--accent);
+      border-radius: 5px;
+      width: 0;
+      transition: width 1s ease;
+    }
+
+    button {
+      background: var(--accent);
+      border: none;
+      padding: 10px 15px;
+      color: #000;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1 id="name">Your Name</h1>
+  <p id="typing"></p>
+  <button onclick="toggleTheme()">Toggle Theme</button>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>About Me</h2>
+    <p>I am a passionate developer with experience in web technologies, problem solving, and building dynamic applications.</p>
+  </div>
+
+  <div class="card">
+    <h2>Experience</h2>
+    <p><strong>Software Developer</strong> - Your Company</p>
+    <p>Worked on modern web applications using JavaScript, HTML, and CSS.</p>
+  </div>
+
+  <div class="card skills">
+    <h2>Skills</h2>
+
+    <p>HTML</p>
+    <div class="bar"><div class="progress" data-skill="90%"></div></div>
+
+    <p>CSS</p>
+    <div class="bar"><div class="progress" data-skill="85%"></div></div>
+
+    <p>JavaScript</p>
+    <div class="bar"><div class="progress" data-skill="80%"></div></div>
+
+  </div>
+
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Email: your@email.com</p>
+    <p>Phone: +91-XXXXXXXXXX</p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Your Name
+</footer>
+
+<script>
+  // Typing effect
+  const text = ["Web Developer", "Frontend Engineer", "Problem Solver"];
+  let i = 0, j = 0, current = "", isDeleting = false;
+
+  function typeEffect() {
+    current = text[i];
+    
+    if (!isDeleting) {
+      document.getElementById("typing").innerText = current.substring(0, j++);
+      if (j > current.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1000);
+        return;
+      }
+    } else {
+      document.getElementById("typing").innerText = current.substring(0, j--);
+      if (j < 0) {
+        isDeleting = false;
+        i = (i + 1) % text.length;
+      }
+    }
+    setTimeout(typeEffect, isDeleting ? 50 : 100);
+  }
+
+  typeEffect();
+
+  // Animate skill bars
+  window.onload = () => {
+    document.querySelectorAll('.progress').forEach(bar => {
+      bar.style.width = bar.getAttribute('data-skill');
+    });
+  };
+
+  // Theme toggle
+  function toggleTheme() {
+    document.body.classList.toggle("light");
+  }
+</script>
+
+</body>
+</html>
